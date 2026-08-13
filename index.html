@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>IBS License Management - Login</title>
+
+
+<style>
+
+/* =====================================================
+   BASIC RESET
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: #0755b9;
+
+    color: #17304f;
+
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   MAIN BLUE BACKGROUND
+===================================================== */
+
+.page {
+
+    width: 100%;
+
+    height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0648a9 0%,
+            #075fc9 50%,
+            #087bdc 100%
+        );
+}
+
+
+/* =====================================================
+   BACKGROUND DOTS
+===================================================== */
+
+.dots {
+
+    position: absolute;
+
+    width: 210px;
+
+    height: 210px;
+
+    opacity: 0.25;
+
+    background-image:
+        radial-gradient(
+            #ffffff 2px,
+            transparent 2px
+        );
+
+    background-size: 22px 22px;
+
+}
+
+
+.dots.left {
+
+    left: -35px;
+
+    top: -25px;
+
+}
+
+
+.dots.right {
+
+    right: -35px;
+
+    bottom: 50px;
+
+}
+
+
+/* =====================================================
+   BLUE DECORATIVE CIRCLES
+===================================================== */
+
+.page::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 320px;
+
+    height: 320px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.12);
+
+    left: -150px;
+
+    bottom: -130px;
+
+}
+
+
+.page::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 400px;
+
+    height: 400px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.10);
+
+    right: -190px;
+
+    top: -170px;
+
+}
+
+
+/* =====================================================
+   LOGIN CARD
+===================================================== */
+
+.card {
+
+    position: relative;
+
+    z-index: 5;
+
+    width: 690px;
+
+    max-width: 90%;
+
+    padding:
+        42px 55px;
+
+    background:
+        rgba(255,255,255,0.98);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.65);
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 22px 60px
+        rgba(0,35,90,0.30);
+
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.brand {
+
+    text-align: center;
+
+}
+
+
+.logo {
+
+    font-size: 78px;
+
+    font-weight: 800;
+
+    letter-spacing: -7px;
+
+    line-height: 1;
+
+    color: #0754bd;
+
+}
+
+
+/* =====================================================
+   TITLE
+===================================================== */
+
+.title {
+
+    margin-top: 16px;
+
+    font-size: 30px;
+
+    font-weight: 750;
+
+    letter-spacing: 0.3px;
+
+    color: #0b438f;
+
+}
+
+
+.sub {
+
+    margin-top: 8px;
+
+    color: #707b89;
+
+    font-size: 16px;
+
+}
+
+
+/* =====================================================
+   LINE
+===================================================== */
+
+.line {
+
+    height: 1px;
+
+    background: #d8e4f2;
+
+    margin:
+        27px 0;
+
+}
+
+
+/* =====================================================
+   FORM FIELD
+===================================================== */
+
+.field {
+
+    margin-bottom: 19px;
+
+}
+
+
+.field label {
+
+    display: block;
+
+    font-size: 16px;
+
+    font-weight: 650;
+
+    color: #263b55;
+
+    margin-bottom: 8px;
+
+}
+
+
+/* =====================================================
+   TEXTBOX
+===================================================== */
+
+.field input[type="text"],
+.field input[type="password"] {
+
+    width: 100%;
+
+    height: 50px;
+
+    padding:
+        0 15px;
+
+    font-size: 16px;
+
+    color: #17253a;
+
+    background: #ffffff;
+
+    border:
+        1px solid #c9d6e6;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    transition: 0.2s;
+
+}
+
+
+.field input:focus {
+
+    border-color: #0b5fc6;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(11,95,198,0.10);
+
+}
+
+
+/* =====================================================
+   PASSWORD AREA
+===================================================== */
+
+.pass {
+
+    position: relative;
+
+    width: 100%;
+
+}
+
+
+.pass input {
+
+    padding-right:
+        55px !important;
+
+}
+
+
+/* =====================================================
+   EYE BUTTON
+===================================================== */
+
+.eye {
+
+    position: absolute;
+
+    right: 12px;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    width: 30px;
+
+    height: 30px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #677589;
+
+    cursor: pointer;
+
+    padding: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    transition: 0.2s;
+
+}
+
+
+.eye:hover {
+
+    background: #edf5ff;
+
+    color: #0755b9;
+
+}
+
+
+.eye svg {
+
+    width: 20px;
+
+    height: 20px;
+
+    display: block;
+
+}
+
+
+/* =====================================================
+   OPTIONS
+===================================================== */
+
+.options {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin:
+        7px 0 25px;
+
+    font-size: 14px;
+
+}
+
+
+/* =====================================================
+   REMEMBER ME
+===================================================== */
+
+.remember {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #4b586b;
+
+    font-weight: 400;
+
+    cursor: pointer;
+
+}
+
+
+.remember input {
+
+    width: 16px;
+
+    height: 16px;
+
+    accent-color: #0755b9;
+
+    cursor: pointer;
+
+}
+
+
+/* =====================================================
+   FORGOT PASSWORD
+===================================================== */
+
+.forgot {
+
+    color: #0755b9;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+}
+
+
+.forgot:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.buttons {
+
+    display: flex;
+
+    gap: 18px;
+
+}
+
+
+.btn {
+
+    flex: 1;
+
+    height: 52px;
+
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+/* =====================================================
+   LOGIN BUTTON
+===================================================== */
+
+.login {
+
+    background:
+        linear-gradient(
+            135deg,
+            #0755b9,
+            #087bdc
+        );
+
+    color: #ffffff;
+
+    border:
+        1px solid #064aa7;
+
+    box-shadow:
+        0 5px 14px
+        rgba(7,85,185,0.18);
+
+}
+
+
+.login:hover {
+
+    background:
+        linear-gradient(
+            135deg,
+            #064aa7,
+            #075fc9
+        );
+
+}
+
+
+/* =====================================================
+   EXIT BUTTON
+===================================================== */
+
+.exit {
+
+    background: #ffffff;
+
+    color: #222222;
+
+    border:
+        1px solid #cbd3de;
+
+}
+
+
+.exit:hover {
+
+    background: #f5f5f5;
+
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+#status {
+
+    text-align: center;
+
+    min-height: 20px;
+
+    margin-top: 15px;
+
+    font-size: 13px;
+
+    color: #647286;
+
+}
+
+
+/* =====================================================
+   BLUE BOTTOM WAVES
+===================================================== */
+
+.waves {
+
+    position: absolute;
+
+    z-index: 1;
+
+    bottom: -100px;
+
+    left: -5%;
+
+    width: 110%;
+
+    height: 230px;
+
+    border-radius:
+        50% 50% 0 0;
+
+    background:
+        rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 -55px 0
+        rgba(255,255,255,0.06);
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+
+    position: absolute;
+
+    z-index: 6;
+
+    bottom: 18px;
+
+    left: 30px;
+
+    right: 30px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    color: rgba(255,255,255,0.85);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .card {
+
+        padding:
+            30px 25px;
+
+        max-width: 92%;
+
+    }
+
+
+    .logo {
+
+        font-size: 62px;
+
+    }
+
+
+    .title {
+
+        font-size: 23px;
+
+    }
+
+
+    .buttons {
+
+        flex-direction: column;
+
+    }
+
+
+    .footer {
+
+        font-size: 11px;
+
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 430px) {
+
+    .card {
+
+        padding:
+            27px 20px;
+
+    }
+
+
+    .logo {
+
+        font-size: 58px;
+
+    }
+
+
+    .title {
+
+        font-size: 21px;
+
+    }
+
+
+    .sub {
+
+        font-size: 14px;
+
+    }
+
+
+    .options {
+
+        font-size: 13px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     MAIN PAGE
+================================================== -->
+
+<div class="page">
+
+
+    <!-- BACKGROUND DOTS -->
+
+    <div class="dots left"></div>
+
+    <div class="dots right"></div>
+
+
+    <!-- ==================================================
+         LOGIN CARD
+    ================================================== -->
+
+    <div class="card">
+
+
+        <!-- LOGO + TITLE -->
+
+        <div class="brand">
+
+
+            <div class="logo">
+
+                iBS
+
+            </div>
+
+
+            <div class="title">
+
+                IBS LICENSE MANAGEMENT
+
+            </div>
+
+
+            <div class="sub">
+
+                Smart License Control System
+
+            </div>
+
+
+        </div>
+
+
+        <!-- LINE -->
+
+        <div class="line"></div>
+
+
+        <!-- ==================================================
+             LOGIN FORM
+        ================================================== -->
+
+        <form id="loginForm">
+
+
+            <!-- USER NAME -->
+
+            <div class="field">
+
+
+                <label>
+
+                    👤 &nbsp; User Name
+
+                </label>
+
+
+                <input
+                    id="username"
+                    type="text"
+                    placeholder="Enter User Name"
+                    autocomplete="username"
+                >
+
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="field">
+
+
+                <label>
+
+                    🔒 &nbsp; Password
+
+                </label>
+
+
+                <div class="pass">
+
+
+                    <input
+                        id="password"
+                        type="password"
+                        placeholder="Enter Password"
+                        autocomplete="current-password"
+                    >
+
+
+                    <!-- EYE ICON -->
+
+                    <button
+                        id="eyeButton"
+                        class="eye"
+                        type="button"
+                        onclick="togglePassword()"
+                        title="Show / Hide Password"
+                    >
+
+
+                        <svg
+                            id="eyeIcon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+
+
+                            <!-- OPEN EYE -->
+
+                            <path
+                                d="M2 12s3.5-7 10-7
+                                   10 7 10 7
+                                   -3.5 7-10 7
+                                   S2 12 2 12Z">
+                            </path>
+
+
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="3">
+                            </circle>
+
+
+                        </svg>
+
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- OPTIONS -->
+
+            <div class="options">
+
+
+                <label class="remember">
+
+
+                    <input
+                        id="remember"
+                        type="checkbox"
+                    >
+
+
+                    Remember Me
+
+
+                </label>
+
+
+                <a
+                    href="#"
+                    class="forgot"
+                    onclick="forgotPassword(event)"
+                >
+
+                    Forgot Password?
+
+                </a>
+
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+
+                <!-- LOGIN -->
+
+                <button
+                    class="btn login"
+                    type="submit"
+                >
+
+                    🔐 &nbsp; LOGIN
+
+                </button>
+
+
+                <!-- EXIT -->
+
+                <button
+                    class="btn exit"
+                    type="button"
+                    onclick="exitApp()"
+                >
+
+                    ✕ &nbsp; EXIT
+
+                </button>
+
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div id="status"></div>
+
+
+        </form>
+
+
+    </div>
+
+
+    <!-- ==================================================
+         BLUE WAVES
+    ================================================== -->
+
+    <div class="waves"></div>
+
+
+    <!-- ==================================================
+         FOOTER
+    ================================================== -->
+
+    <div class="footer">
+
+
+        <span>
+
+            🛡 Secure
+            &nbsp; | &nbsp;
+            Reliable
+            &nbsp; | &nbsp;
+            Advanced
+
+        </span>
+
+
+        <span>
+
+            Version 1.0.0.0
+
+        </span>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script>
+
+
+/* ==================================================
+   SHOW / HIDE PASSWORD
+================================================== */
+
+function togglePassword() {
+
+
+    const password =
+        document.getElementById("password");
+
+
+    const eyeIcon =
+        document.getElementById("eyeIcon");
+
+
+    if (
+        password.type === "password"
+    ) {
+
+
+        /* PASSWORD UNHIDE */
+
+        password.type =
+            "text";
+
+
+        /* OPEN EYE */
+
+        eyeIcon.innerHTML = `
+
+            <path
+                d="M2 12s3.5-7 10-7
+                   10 7 10 7
+                   -3.5 7-10 7
+                   S2 12 2 12Z">
+            </path>
+
+            <circle
+                cx="12"
+                cy="12"
+                r="3">
+            </circle>
+
+        `;
+
+
+    }
+
+    else {
+
+
+        /* PASSWORD HIDE */
+
+        password.type =
+            "password";
+
+
+        /* CLOSED EYE WITH SLASH */
+
+        eyeIcon.innerHTML = `
+
+            <path
+                d="M3 3l18 18">
+            </path>
+
+            <path
+                d="M10.6 10.6
+                   a2 2 0 0 0
+                   2.8 2.8">
+            </path>
+
+            <path
+                d="M9.9 4.2
+                   A10.7 10.7 0 0 1
+                   12 4
+                   c6.5 0 10 8 10 8
+                   a18.2 18.2 0 0 1
+                   -3.1 4.1">
+            </path>
+
+            <path
+                d="M6.6 6.6
+                   C3.7 8.6 2 12 2 12
+                   s3.5 8 10 8
+                   a10.8 10.8 0 0 0
+                   3.1-.5">
+            </path>
+
+        `;
+
+    }
+
+}
+
+
+
+/* ==================================================
+   FORGOT PASSWORD
+================================================== */
+
+function forgotPassword(event) {
+
+
+    event.preventDefault();
+
+
+    const status =
+        document.getElementById("status");
+
+
+    status.style.color =
+        "#0755b9";
+
+
+    status.textContent =
+        "Please contact the administrator to reset your password.";
+
+}
+
+
+
+/* ==================================================
+   EXIT
+================================================== */
+
+function exitApp() {
+
+
+    const confirmExit =
+        confirm(
+            "Are you sure you want to exit IBS License Management?"
+        );
+
+
+    if (confirmExit) {
+
+
+        window.location.href =
+            "about:blank";
+
+
+    }
+
+}
+
+
+
+/* ==================================================
+   LOGIN
+================================================== */
+
+document
+.getElementById("loginForm")
+.addEventListener(
+    "submit",
+    function(event) {
+
+
+        /* STOP PAGE REFRESH */
+
+        event.preventDefault();
+
+
+        /* GET CONTROLS */
+
+        const username =
+            document.getElementById("username");
+
+
+        const password =
+            document.getElementById("password");
+
+
+        const status =
+            document.getElementById("status");
+
+
+        /* ==================================================
+           USERNAME CHECK
+        ================================================== */
+
+        if (
+            username.value.trim() === ""
+        ) {
+
+
+            status.style.color =
+                "#c62828";
+
+
+            status.textContent =
+                "Please enter User Name.";
+
+
+            username.focus();
+
+
+            return;
+
+        }
+
+
+        /* ==================================================
+           PASSWORD CHECK
+        ================================================== */
+
+        if (
+            password.value === ""
+        ) {
+
+
+            status.style.color =
+                "#c62828";
+
+
+            status.textContent =
+                "Please enter Password.";
+
+
+            password.focus();
+
+
+            return;
+
+        }
+
+
+        /* ==================================================
+           TEST LOGIN
+
+           USERNAME: ADMIN
+           PASSWORD: 1234
+        ================================================== */
+
+        if (
+
+            username.value
+                .trim()
+                .toUpperCase()
+                === "ADMIN"
+
+            &&
+
+            password.value
+                === "1234"
+
+        ) {
+
+
+            /* SUCCESS */
+
+            status.style.color =
+                "#16833a";
+
+
+            status.textContent =
+                "Login successful.";
+
+
+            /* OPEN DASHBOARD */
+
+            setTimeout(
+                function() {
+
+
+                    window.location.href =
+                        "dashboard.html";
+
+
+                },
+                300
+            );
+
+
+        }
+
+        else {
+
+
+            /* WRONG LOGIN */
+
+            status.style.color =
+                "#c62828";
+
+
+            status.textContent =
+                "Invalid User Name or Password.";
+
+
+            password.focus();
+
+
+            password.select();
+
+        }
+
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>

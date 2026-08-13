@@ -1,0 +1,3180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>IBS License Management - Dashboard</title>
+
+<style>
+
+/* =====================================================
+   BASIC RESET
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: #f3f7fc;
+
+    color: #26384f;
+
+}
+
+
+/* =====================================================
+   APP
+===================================================== */
+
+.app {
+
+    min-height: 100vh;
+
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar {
+
+    width: 255px;
+
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0755b9 0%,
+            #0648a9 100%
+        );
+
+    color: #ffffff;
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    z-index: 1000;
+
+    padding:
+        18px 14px;
+
+    overflow-y: auto;
+
+    transition:
+        width 0.25s ease,
+        transform 0.25s ease;
+
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo-box {
+
+    height: 105px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,0.20);
+
+}
+
+
+.ibs-logo {
+
+    position: relative;
+
+    font-size: 58px;
+
+    line-height: 0.9;
+
+    font-weight: 850;
+
+    letter-spacing: -7px;
+
+    color: #ffffff;
+
+}
+
+
+.ibs-logo .i {
+
+    color: #ffffff;
+
+}
+
+
+.logo-title {
+
+    margin-top: 10px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    color: #dbeaff;
+
+}
+
+
+/* =====================================================
+   MENU
+===================================================== */
+
+.menu {
+
+    margin-top: 20px;
+
+}
+
+
+.menu-title {
+
+    font-size: 10px;
+
+    color: #bcd8ff;
+
+    margin:
+        0 12px 9px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+}
+
+
+.menu a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    text-decoration: none;
+
+    color: #ffffff;
+
+    padding:
+        12px 13px;
+
+    margin-bottom: 5px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+
+    transition:
+        background 0.2s,
+        color 0.2s,
+        transform 0.2s;
+
+}
+
+
+.menu a:hover {
+
+    background:
+        rgba(255,255,255,0.13);
+
+}
+
+
+/* ACTIVE */
+
+.menu a.active {
+
+    background:
+        rgba(255,255,255,0.18);
+
+    color: #ffffff;
+
+    font-weight: 700;
+
+    box-shadow:
+        inset 3px 0 0 #ffffff;
+
+}
+
+
+/* =====================================================
+   MENU ICON
+===================================================== */
+
+.menu-icon {
+
+    width: 25px;
+
+    min-width: 25px;
+
+    height: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.menu-icon svg {
+
+    width: 20px;
+
+    height: 20px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 2;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+
+/* =====================================================
+   MENU TEXT
+===================================================== */
+
+.menu-text {
+
+    white-space: nowrap;
+
+}
+
+
+/* =====================================================
+   COLLAPSED SIDEBAR
+===================================================== */
+
+.sidebar.collapsed {
+
+    width: 76px;
+
+}
+
+
+.sidebar.collapsed .logo-title {
+
+    display: none;
+
+}
+
+
+.sidebar.collapsed .ibs-logo {
+
+    font-size: 39px;
+
+    letter-spacing: -5px;
+
+}
+
+
+.sidebar.collapsed .menu-title {
+
+    display: none;
+
+}
+
+
+.sidebar.collapsed .menu a {
+
+    justify-content: center;
+
+    padding:
+        13px 5px;
+
+}
+
+
+.sidebar.collapsed .menu-text {
+
+    display: none;
+
+}
+
+
+.sidebar.collapsed .menu-icon {
+
+    width: 28px;
+
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main {
+
+    margin-left: 255px;
+
+    width:
+        calc(100% - 255px);
+
+    min-height: 100vh;
+
+    transition:
+        margin-left 0.25s ease,
+        width 0.25s ease;
+
+}
+
+
+.main.expanded {
+
+    margin-left: 76px;
+
+    width:
+        calc(100% - 76px);
+
+}
+
+
+/* =====================================================
+   TOPBAR
+===================================================== */
+
+.topbar {
+
+    height: 82px;
+
+    background: #ffffff;
+
+    border-bottom:
+        1px solid #dce5f0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding:
+        0 24px;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 900;
+
+}
+
+
+.top-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+}
+
+
+/* =====================================================
+   HAMBURGER
+===================================================== */
+
+.menu-toggle {
+
+    width: 42px;
+
+    height: 42px;
+
+    border: none;
+
+    background: transparent;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 5px;
+
+}
+
+
+.menu-toggle:hover {
+
+    background: #edf5ff;
+
+}
+
+
+.menu-toggle span {
+
+    display: block;
+
+    width: 22px;
+
+    height: 2.5px;
+
+    background: #0755b9;
+
+    border-radius: 5px;
+
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+
+}
+
+
+/* =====================================================
+   PAGE TITLE
+===================================================== */
+
+.page-title {
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    color: #173b68;
+
+}
+
+
+.page-subtitle {
+
+    font-size: 13px;
+
+    color: #8490a0;
+
+    margin-top: 3px;
+
+}
+
+
+/* =====================================================
+   TOP RIGHT
+===================================================== */
+
+.top-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+}
+
+
+/* =====================================================
+   NOTIFICATION
+===================================================== */
+
+.notification-btn {
+
+    width: 42px;
+
+    height: 42px;
+
+    border: none;
+
+    background: transparent;
+
+    border-radius: 50%;
+
+    color: #173b68;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+}
+
+
+.notification-btn:hover {
+
+    background: #edf5ff;
+
+    color: #0755b9;
+
+}
+
+
+.notification-btn svg {
+
+    width: 22px;
+
+    height: 22px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+
+/* NOTIFICATION DOT */
+
+.notification-dot {
+
+    position: absolute;
+
+    top: 8px;
+
+    right: 8px;
+
+    width: 7px;
+
+    height: 7px;
+
+    background: #e53935;
+
+    border-radius: 50%;
+
+    border:
+        2px solid #ffffff;
+
+}
+
+
+/* =====================================================
+   USER
+===================================================== */
+
+.user-area {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    cursor: pointer;
+
+}
+
+
+.user-avatar {
+
+    width: 46px;
+
+    height: 46px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e5f0ff,
+            #d5e8ff
+        );
+
+    color: #0875d1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.user-avatar svg {
+
+    width: 26px;
+
+    height: 26px;
+
+    fill: currentColor;
+
+}
+
+
+.user-name {
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: #26384f;
+
+}
+
+
+.user-role {
+
+    font-size: 11px;
+
+    color: #8a96a5;
+
+    margin-top: 2px;
+
+}
+
+
+.user-arrow {
+
+    margin-left: 7px;
+
+    color: #173b68;
+
+}
+
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.content {
+
+    padding: 27px;
+
+}
+
+
+/* =====================================================
+   WELCOME
+===================================================== */
+
+.welcome {
+
+    background:
+        linear-gradient(
+            135deg,
+            #0755b9,
+            #087bdc
+        );
+
+    color: #ffffff;
+
+    border-radius: 14px;
+
+    padding:
+        27px 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+
+    min-height: 145px;
+
+    box-shadow:
+        0 8px 22px
+        rgba(7,85,185,0.16);
+
+}
+
+
+.welcome-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+
+}
+
+
+.welcome-icon {
+
+    width: 70px;
+
+    height: 70px;
+
+    border:
+        2px solid
+        rgba(255,255,255,0.85);
+
+    border-radius: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.welcome-icon svg {
+
+    width: 42px;
+
+    height: 42px;
+
+    fill: none;
+
+    stroke: #ffffff;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+
+.welcome h2 {
+
+    font-size: 25px;
+
+    line-height: 1.2;
+
+    margin-bottom: 9px;
+
+}
+
+
+.welcome p {
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    color: #dcecff;
+
+    max-width: 560px;
+
+}
+
+
+.welcome-date {
+
+    font-size: 13px;
+
+    background:
+        rgba(255,255,255,0.14);
+
+    padding:
+        12px 15px;
+
+    border-radius: 8px;
+
+    white-space: nowrap;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 23px;
+
+}
+
+
+/* =====================================================
+   STAT CARD
+===================================================== */
+
+.stat-card {
+
+    background: #ffffff;
+
+    border:
+        1px solid #dce5ef;
+
+    border-radius: 11px;
+
+    padding: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    box-shadow:
+        0 4px 14px
+        rgba(40,70,100,0.05);
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+
+}
+
+
+.stat-card:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 7px 20px
+        rgba(40,70,100,0.08);
+
+}
+
+
+/* =====================================================
+   COLORED LEFT BORDER
+===================================================== */
+
+.stat-card.customers::before,
+.stat-card.active-license::before,
+.stat-card.expiring-license::before,
+.stat-card.expired-license::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    bottom: 0;
+
+    width: 4px;
+
+}
+
+
+.stat-card.customers::before {
+
+    background: #1976e8;
+
+}
+
+
+.stat-card.active-license::before {
+
+    background: #20a77a;
+
+}
+
+
+.stat-card.expiring-license::before {
+
+    background: #f0aa16;
+
+}
+
+
+.stat-card.expired-license::before {
+
+    background: #e53935;
+
+}
+
+
+/* =====================================================
+   STAT ICON
+===================================================== */
+
+.stat-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    min-width: 52px;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.stat-icon svg {
+
+    width: 27px;
+
+    height: 27px;
+
+    fill: none;
+
+    stroke-width: 2;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+
+/* BLUE */
+
+.stat-card.customers .stat-icon {
+
+    background: #e7f1ff;
+
+}
+
+
+.stat-card.customers .stat-icon svg {
+
+    stroke: #1976e8;
+
+}
+
+
+/* GREEN */
+
+.stat-card.active-license .stat-icon {
+
+    background: #e5f7f0;
+
+}
+
+
+.stat-card.active-license .stat-icon svg {
+
+    stroke: #20a77a;
+
+}
+
+
+/* ORANGE */
+
+.stat-card.expiring-license .stat-icon {
+
+    background: #fff4dc;
+
+}
+
+
+.stat-card.expiring-license .stat-icon svg {
+
+    stroke: #e9a415;
+
+}
+
+
+/* RED */
+
+.stat-card.expired-license .stat-icon {
+
+    background: #ffe8e8;
+
+}
+
+
+.stat-card.expired-license .stat-icon svg {
+
+    stroke: #e53935;
+
+}
+
+
+/* =====================================================
+   STAT TEXT
+===================================================== */
+
+.stat-label {
+
+    font-size: 12px;
+
+    color: #7c8999;
+
+    margin-bottom: 4px;
+
+}
+
+
+.stat-value {
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+    color: #173b68;
+
+}
+
+
+/* =====================================================
+   LOWER GRID
+===================================================== */
+
+.grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1.5fr 1fr;
+
+    gap: 20px;
+
+}
+
+
+/* =====================================================
+   PANEL
+===================================================== */
+
+.panel {
+
+    background: #ffffff;
+
+    border:
+        1px solid #dce5ef;
+
+    border-radius: 11px;
+
+    box-shadow:
+        0 4px 14px
+        rgba(40,70,100,0.05);
+
+    overflow: hidden;
+
+}
+
+
+.panel-header {
+
+    padding:
+        17px 20px;
+
+    border-bottom:
+        1px solid #e4ebf3;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+.panel-title {
+
+    font-size: 16px;
+
+    font-weight: 750;
+
+    color: #173b68;
+
+}
+
+
+.view-all {
+
+    color: #0755b9;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+}
+
+
+.view-all:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table-wrap {
+
+    overflow-x: auto;
+
+}
+
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+
+th {
+
+    background: #f6f9fd;
+
+    color: #758397;
+
+    font-size: 11px;
+
+    text-align: left;
+
+    padding:
+        12px 15px;
+
+    font-weight: 700;
+
+}
+
+
+td {
+
+    padding:
+        13px 15px;
+
+    border-top:
+        1px solid #edf1f5;
+
+    font-size: 12px;
+
+    color: #35475c;
+
+}
+
+
+.customer-name {
+
+    font-weight: 700;
+
+    color: #173b68;
+
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.status {
+
+    display: inline-block;
+
+    padding:
+        5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+.active {
+
+    background: #e5f8ed;
+
+    color: #198754;
+
+}
+
+
+.expiring {
+
+    background: #fff4d8;
+
+    color: #a96b00;
+
+}
+
+
+.expired {
+
+    background: #ffe8e8;
+
+    color: #c62828;
+
+}
+
+
+/* =====================================================
+   QUICK ACTIONS
+===================================================== */
+
+.actions {
+
+    padding: 18px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 12px;
+
+}
+
+
+.action {
+
+    border:
+        1px solid #dce6f1;
+
+    background: #f9fbfe;
+
+    border-radius: 8px;
+
+    padding: 16px;
+
+    text-decoration: none;
+
+    color: #29435f;
+
+    transition: 0.2s;
+
+}
+
+
+.action:hover {
+
+    border-color: #75a9e8;
+
+    background: #f1f7ff;
+
+    transform:
+        translateY(-1px);
+
+}
+
+
+.action-icon {
+
+    width: 34px;
+
+    height: 34px;
+
+    margin-bottom: 8px;
+
+    color: #0755b9;
+
+}
+
+
+.action-icon svg {
+
+    width: 28px;
+
+    height: 28px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 2;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+
+.action-title {
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    margin-bottom: 3px;
+
+}
+
+
+.action-text {
+
+    font-size: 10px;
+
+    color: #8591a0;
+
+}
+
+
+/* =====================================================
+   MOBILE OVERLAY
+===================================================== */
+
+.sidebar-overlay {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0,0,0,0.35);
+
+    z-index: 999;
+
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1050px) {
+
+    .stats {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 750px) {
+
+    .sidebar {
+
+        width: 255px;
+
+        transform:
+            translateX(-100%);
+
+        box-shadow:
+            5px 0 25px
+            rgba(0,0,0,0.20);
+
+    }
+
+
+    .sidebar.mobile-open {
+
+        transform:
+            translateX(0);
+
+    }
+
+
+    .sidebar-overlay.mobile-open {
+
+        display: block;
+
+    }
+
+
+    .main,
+    .main.expanded {
+
+        margin-left: 0;
+
+        width: 100%;
+
+    }
+
+
+    .topbar {
+
+        height: 72px;
+
+        padding:
+            0 12px;
+
+    }
+
+
+    .top-left {
+
+        gap: 6px;
+
+    }
+
+
+    .menu-toggle {
+
+        width: 40px;
+
+        height: 40px;
+
+    }
+
+
+    .page-title {
+
+        font-size: 21px;
+
+    }
+
+
+    .page-subtitle {
+
+        font-size: 10px;
+
+    }
+
+
+    .top-right {
+
+        gap: 5px;
+
+    }
+
+
+    .notification-btn {
+
+        width: 40px;
+
+        height: 40px;
+
+    }
+
+
+    .user-name,
+    .user-role,
+    .user-arrow {
+
+        display: none;
+
+    }
+
+
+    .user-avatar {
+
+        width: 40px;
+
+        height: 40px;
+
+    }
+
+
+    .content {
+
+        padding: 14px;
+
+    }
+
+
+    .welcome {
+
+        min-height: 210px;
+
+        padding:
+            22px;
+
+        align-items:
+            flex-start;
+
+    }
+
+
+    .welcome-left {
+
+        gap: 14px;
+
+    }
+
+
+    .welcome-icon {
+
+        display: none;
+
+    }
+
+
+    .welcome h2 {
+
+        font-size: 24px;
+
+        max-width: 270px;
+
+    }
+
+
+    .welcome p {
+
+        font-size: 13px;
+
+        max-width: 280px;
+
+    }
+
+
+    .welcome-date {
+
+        display: none;
+
+    }
+
+
+    .stats {
+
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+    }
+
+
+    .grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+
+    }
+
+
+    .actions {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 430px) {
+
+    .content {
+
+        padding: 10px;
+
+    }
+
+
+    .page-title {
+
+        font-size: 20px;
+
+    }
+
+
+    .page-subtitle {
+
+        font-size: 9px;
+
+    }
+
+
+    .welcome {
+
+        min-height: 205px;
+
+    }
+
+
+    .welcome h2 {
+
+        font-size: 22px;
+
+    }
+
+
+    .stat-card {
+
+        padding: 16px;
+
+    }
+
+
+    .stat-value {
+
+        font-size: 25px;
+
+    }
+
+
+    .panel-header {
+
+        padding: 15px;
+
+    }
+
+
+    th,
+    td {
+
+        padding: 10px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+<!-- =====================================================
+     MOBILE OVERLAY
+===================================================== -->
+
+<div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+    onclick="closeSidebar()">
+</div>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside
+    id="sidebar"
+    class="sidebar">
+
+
+    <!-- LOGO -->
+
+    <div class="logo-box">
+
+        <div class="ibs-logo">
+
+            <span class="i">i</span>BS
+
+        </div>
+
+        <div class="logo-title">
+
+            LICENSE MANAGEMENT
+
+        </div>
+
+    </div>
+
+
+    <!-- MENU -->
+
+    <nav class="menu">
+
+
+        <div class="menu-title">
+
+            Main Menu
+
+        </div>
+
+
+        <!-- DASHBOARD -->
+
+        <a
+            href="Dashboard.html"
+            class="active">
+
+            <span class="menu-icon">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M3 10.5L12 3l9 7.5"></path>
+
+                    <path d="M5 9.5V21h14V9.5"></path>
+
+                    <path d="M9 21v-6h6v6"></path>
+
+                </svg>
+
+            </span>
+
+            <span class="menu-text">
+
+                Dashboard
+
+            </span>
+
+        </a>
+
+
+        <!-- ADD CUSTOMER -->
+
+        <a
+            href="AddCustomer.html">
+
+            <span class="menu-icon">
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle
+                        cx="9"
+                        cy="8"
+                        r="4">
+                    </circle>
+
+                    <path
+                        d="M2 21c0-4 3-7 7-7">
+                    </path>
+
+                    <path
+                        d="M18 14v7">
+                    </path>
+
+                    <path
+                        d="M14.5 17.5h7">
+                    </path>
+
+                </svg>
+
+            </span>
+
+            <span class="menu-text">
+
+                Add Customer
+
+            </span>
+
+        </a>
+
+
+        <!-- CUSTOMERS -->
+
+        <a href="#">
+
+            <span class="menu-icon">
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle
+                        cx="9"
+                        cy="8"
+                        r="4">
+                    </circle>
+
+                    <circle
+                        cx="17"
+                        cy="9"
+                        r="3">
+                    </circle>
+
+                    <path
+                        d="M2 21c0-4 3-7 7-7s7 3 7 7">
+                    </path>
+
+                    <path
+                        d="M15 14c4 0 7 3 7 7">
+                    </path>
+
+                </svg>
+
+            </span>
+
+            <span class="menu-text">
+
+                Customers
+
+            </span>
+
+        </a>
+
+
+        <!-- LICENSE GENERATE -->
+
+        <a href="#">
+
+            <span class="menu-icon">
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle
+                        cx="7.5"
+                        cy="15.5"
+                        r="4">
+                    </circle>
+
+                    <path
+                        d="M10.5 12.5L20 3">
+                    </path>
+
+                    <path
+                        d="M17 6l2 2">
+                    </path>
+
+                    <path
+                        d="M14 9l2 2">
+                    </path>
+
+                </svg>
+
+            </span>
+
+            <span class="menu-text">
+
+                License Generate
+
+            </span>
+
+        </a>
+
+
+        <!-- LICENSE RENEWAL -->
+
+        <a href="#">
+
+            <span class="menu-icon">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M20 11a8 8 0 0 0-14.8-4L3 10">
+                    </path>
+
+                    <path
+                        d="M3 5v5h5">
+                    </path>
+
+                    <path
+                        d="M4 13a8 8 0 0 0 14.8 4L21 14">
+                    </path>
+
+                    <path
+                        d="M21 19v-5h-5">
+                    </path>
+
+                </svg>
+
+            </span>
+
+            <span class="menu-text">
+
+                License Renewal
+
+            </span>
+
+        </a>
+
+
+        <!-- LICENSE SEARCH -->
+
+        <a href="#">
+
+            <span class="menu-icon">
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle
+                        cx="11"
+                        cy="11"
+                        r="7">
+                    </circle>
+
+                    <path
+                        d="M20 20l-4-4">
+                    </path>
+
+                </svg>
+
+            </span>
+
+            <span class="menu-text">
+
+                License Search
+
+            </span>
+
+        </a>
+
+
+        <!-- LICENSE HISTORY -->
+
+        <a href="#">
+
+            <span class="menu-icon">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M4 4h16v16H4z">
+                    </path>
+
+                    <path
+                        d="M8 8h8">
+                    </path>
+
+                    <path
+                        d="M8 12h8">
+                    </path>
+
+                    <path
+                        d="M8 16h5">
+                    </path>
+
+                </svg>
+
+            </span>
+
+            <span class="menu-text">
+
+                License History
+
+            </span>
+
+        </a>
+
+
+        <!-- MANAGEMENT -->
+
+        <div
+            class="menu-title"
+            style="margin-top:20px;">
+
+            Management
+
+        </div>
+
+
+        <!-- REPORTS -->
+
+        <a href="#">
+
+            <span class="menu-icon">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M4 19V5"></path>
+
+                    <path d="M4 19h17"></path>
+
+                    <rect
+                        x="7"
+                        y="12"
+                        width="3"
+                        height="5">
+                    </rect>
+
+                    <rect
+                        x="12"
+                        y="9"
+                        width="3"
+                        height="8">
+                    </rect>
+
+                    <rect
+                        x="17"
+                        y="6"
+                        width="3"
+                        height="11">
+                    </rect>
+
+                </svg>
+
+            </span>
+
+            <span class="menu-text">
+
+                Reports
+
+            </span>
+
+        </a>
+
+
+        <!-- USERS -->
+
+        <a href="#">
+
+            <span class="menu-icon">
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle
+                        cx="12"
+                        cy="8"
+                        r="4">
+                    </circle>
+
+                    <path
+                        d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7">
+                    </path>
+
+                </svg>
+
+            </span>
+
+            <span class="menu-text">
+
+                Users & Settings
+
+            </span>
+
+        </a>
+
+
+        <!-- LOGOUT -->
+
+        <a
+            href="login.html"
+            style="margin-top:15px;">
+
+            <span class="menu-icon">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M10 17l5-5-5-5">
+                    </path>
+
+                    <path
+                        d="M15 12H3">
+                    </path>
+
+                    <path
+                        d="M13 5V3h8v18h-8v-2">
+                    </path>
+
+                </svg>
+
+            </span>
+
+            <span class="menu-text">
+
+                Logout
+
+            </span>
+
+        </a>
+
+
+    </nav>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main
+    id="main"
+    class="main">
+
+
+    <!-- =================================================
+         TOPBAR
+    ================================================== -->
+
+    <header class="topbar">
+
+
+        <div class="top-left">
+
+
+            <!-- HAMBURGER -->
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                type="button"
+                aria-label="Toggle Menu">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+            <div>
+
+                <div class="page-title">
+
+                    Dashboard
+
+                </div>
+
+                <div class="page-subtitle">
+
+                    IBS License Management System
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             TOP RIGHT
+        ================================================== -->
+
+        <div class="top-right">
+
+
+            <!-- NOTIFICATION -->
+
+            <button
+                class="notification-btn"
+                type="button"
+                onclick="showNotification()"
+                aria-label="Notifications">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9">
+                    </path>
+
+                    <path
+                        d="M10 21h4">
+                    </path>
+
+                </svg>
+
+                <span
+                    class="notification-dot">
+                </span>
+
+            </button>
+
+
+            <!-- USER -->
+
+            <div class="user-area">
+
+
+                <div class="user-avatar">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <circle
+                            cx="12"
+                            cy="8"
+                            r="4">
+                        </circle>
+
+                        <path
+                            d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7">
+                        </path>
+
+                    </svg>
+
+                </div>
+
+
+                <div>
+
+                    <div class="user-name">
+
+                        Administrator
+
+                    </div>
+
+                    <div class="user-role">
+
+                        System Administrator
+
+                    </div>
+
+                </div>
+
+
+                <div class="user-arrow">
+
+                    ▾
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </header>
+
+
+    <!-- =================================================
+         CONTENT
+    ================================================== -->
+
+    <section class="content">
+
+
+        <!-- =================================================
+             WELCOME
+        ================================================== -->
+
+        <div class="welcome">
+
+
+            <div class="welcome-left">
+
+
+                <div class="welcome-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <rect
+                            x="3"
+                            y="4"
+                            width="18"
+                            height="16"
+                            rx="2">
+                        </rect>
+
+                        <path
+                            d="M7 8h10">
+                        </path>
+
+                        <path
+                            d="M7 12h6">
+                        </path>
+
+                        <path
+                            d="M7 16h4">
+                        </path>
+
+                    </svg>
+
+                </div>
+
+
+                <div>
+
+                    <h2>
+
+                        Welcome to
+                        <br>
+                        IBS License Management
+
+                    </h2>
+
+
+                    <p>
+
+                        Manage customers, licenses,
+                        renewals and reports from one place.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="welcome-date">
+
+                📅
+
+                <span id="currentDate"></span>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             STATISTICS
+        ================================================== -->
+
+        <div class="stats">
+
+
+            <!-- TOTAL CUSTOMERS -->
+
+            <div class="stat-card customers">
+
+
+                <div class="stat-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <circle
+                            cx="9"
+                            cy="8"
+                            r="4">
+                        </circle>
+
+                        <path
+                            d="M2 21c0-4 3-7 7-7s7 3 7 7">
+                        </path>
+
+                        <path
+                            d="M16 4c2 0 4 2 4 4">
+                        </path>
+
+                        <path
+                            d="M16 14c3 0 6 2 6 5">
+                        </path>
+
+                    </svg>
+
+                </div>
+
+
+                <div>
+
+                    <div class="stat-label">
+
+                        Total Customers
+
+                    </div>
+
+                    <div class="stat-value">
+
+                        125
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ACTIVE LICENSES -->
+
+            <div class="stat-card active-license">
+
+
+                <div class="stat-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <circle
+                            cx="8"
+                            cy="15"
+                            r="4">
+                        </circle>
+
+                        <path
+                            d="M11 12L20 3">
+                        </path>
+
+                        <path
+                            d="M17 6l2 2">
+                        </path>
+
+                        <path
+                            d="M14 9l2 2">
+                        </path>
+
+                    </svg>
+
+                </div>
+
+
+                <div>
+
+                    <div class="stat-label">
+
+                        Active Licenses
+
+                    </div>
+
+                    <div class="stat-value">
+
+                        108
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- EXPIRING -->
+
+            <div class="stat-card expiring-license">
+
+
+                <div class="stat-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="9">
+                        </circle>
+
+                        <path
+                            d="M12 7v5l3 2">
+                        </path>
+
+                    </svg>
+
+                </div>
+
+
+                <div>
+
+                    <div class="stat-label">
+
+                        Expiring Soon
+
+                    </div>
+
+                    <div class="stat-value">
+
+                        12
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- EXPIRED -->
+
+            <div class="stat-card expired-license">
+
+
+                <div class="stat-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="9">
+                        </circle>
+
+                        <path
+                            d="M8 8l8 8">
+                        </path>
+
+                        <path
+                            d="M16 8l-8 8">
+                        </path>
+
+                    </svg>
+
+                </div>
+
+
+                <div>
+
+                    <div class="stat-label">
+
+                        Expired Licenses
+
+                    </div>
+
+                    <div class="stat-value">
+
+                        5
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             LOWER GRID
+        ================================================== -->
+
+        <div class="grid">
+
+
+            <!-- =================================================
+                 RECENT LICENSES
+            ================================================== -->
+
+            <div class="panel">
+
+
+                <div class="panel-header">
+
+                    <div class="panel-title">
+
+                        Recent Licenses
+
+                    </div>
+
+
+                    <a
+                        href="#"
+                        class="view-all">
+
+                        View All
+
+                    </a>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+
+                    <table>
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Customer
+                                </th>
+
+                                <th>
+                                    Package
+                                </th>
+
+                                <th>
+                                    Expiry
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <span class="customer-name">
+
+                                        ABC Hardware
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    Professional
+
+                                </td>
+
+                                <td>
+
+                                    25 Aug 2026
+
+                                </td>
+
+                                <td>
+
+                                    <span class="status active">
+
+                                        Active
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <span class="customer-name">
+
+                                        Ali Sanitary Store
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    Business
+
+                                </td>
+
+                                <td>
+
+                                    18 Aug 2026
+
+                                </td>
+
+                                <td>
+
+                                    <span class="status active">
+
+                                        Active
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <span class="customer-name">
+
+                                        City Paint House
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    Standard
+
+                                </td>
+
+                                <td>
+
+                                    14 Aug 2026
+
+                                </td>
+
+                                <td>
+
+                                    <span class="status expiring">
+
+                                        Expiring
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <span class="customer-name">
+
+                                        New Star Traders
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    Professional
+
+                                </td>
+
+                                <td>
+
+                                    02 Aug 2026
+
+                                </td>
+
+                                <td>
+
+                                    <span class="status expired">
+
+                                        Expired
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+                    </table>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 QUICK ACTIONS
+            ================================================== -->
+
+            <div class="panel">
+
+
+                <div class="panel-header">
+
+                    <div class="panel-title">
+
+                        Quick Actions
+
+                    </div>
+
+                </div>
+
+
+                <div class="actions">
+
+
+                    <!-- ADD CUSTOMER -->
+
+                    <a
+                        href="AddCustomer.html"
+                        class="action">
+
+                        <div class="action-icon">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle
+                                    cx="9"
+                                    cy="8"
+                                    r="4">
+                                </circle>
+
+                                <path
+                                    d="M2 21c0-4 3-7 7-7">
+                                </path>
+
+                                <path
+                                    d="M18 14v7">
+                                </path>
+
+                                <path
+                                    d="M14.5 17.5h7">
+                                </path>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="action-title">
+
+                            Add Customer
+
+                        </div>
+
+                        <div class="action-text">
+
+                            Register new customer
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- GENERATE LICENSE -->
+
+                    <a
+                        href="#"
+                        class="action">
+
+                        <div class="action-icon">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle
+                                    cx="8"
+                                    cy="15"
+                                    r="4">
+                                </circle>
+
+                                <path
+                                    d="M11 12L20 3">
+                                </path>
+
+                                <path
+                                    d="M17 6l2 2">
+                                </path>
+
+                                <path
+                                    d="M14 9l2 2">
+                                </path>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="action-title">
+
+                            Generate License
+
+                        </div>
+
+                        <div class="action-text">
+
+                            Create new license
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- RENEW LICENSE -->
+
+                    <a
+                        href="#"
+                        class="action">
+
+                        <div class="action-icon">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <path
+                                    d="M20 11a8 8 0 0 0-14.8-4L3 10">
+                                </path>
+
+                                <path
+                                    d="M3 5v5h5">
+                                </path>
+
+                                <path
+                                    d="M4 13a8 8 0 0 0 14.8 4L21 14">
+                                </path>
+
+                                <path
+                                    d="M21 19v-5h-5">
+                                </path>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="action-title">
+
+                            Renew License
+
+                        </div>
+
+                        <div class="action-text">
+
+                            Renew existing license
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- SEARCH -->
+
+                    <a
+                        href="#"
+                        class="action">
+
+                        <div class="action-icon">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle
+                                    cx="11"
+                                    cy="11"
+                                    r="7">
+                                </circle>
+
+                                <path
+                                    d="M20 20l-4-4">
+                                </path>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="action-title">
+
+                            Search License
+
+                        </div>
+
+                        <div class="action-text">
+
+                            Find license quickly
+
+                        </div>
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const sidebar =
+    document.getElementById("sidebar");
+
+const main =
+    document.getElementById("main");
+
+const menuToggle =
+    document.getElementById("menuToggle");
+
+const overlay =
+    document.getElementById("sidebarOverlay");
+
+
+/* =====================================================
+   HAMBURGER
+===================================================== */
+
+menuToggle.addEventListener(
+    "click",
+    function () {
+
+
+        /* MOBILE */
+
+        if (window.innerWidth <= 750) {
+
+            sidebar.classList.toggle(
+                "mobile-open"
+            );
+
+            overlay.classList.toggle(
+                "mobile-open"
+            );
+
+        }
+
+
+        /* DESKTOP */
+
+        else {
+
+            sidebar.classList.toggle(
+                "collapsed"
+            );
+
+            main.classList.toggle(
+                "expanded"
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   CLOSE MOBILE SIDEBAR
+===================================================== */
+
+function closeSidebar() {
+
+    sidebar.classList.remove(
+        "mobile-open"
+    );
+
+    overlay.classList.remove(
+        "mobile-open"
+    );
+
+}
+
+
+/* =====================================================
+   NOTIFICATION
+===================================================== */
+
+function showNotification() {
+
+    alert(
+        "You have 12 licenses expiring soon."
+    );
+
+}
+
+
+/* =====================================================
+   CURRENT DATE
+===================================================== */
+
+function setCurrentDate() {
+
+    const dateElement =
+        document.getElementById(
+            "currentDate"
+        );
+
+
+    const now =
+        new Date();
+
+
+    const options = {
+
+        day: "2-digit",
+
+        month: "short",
+
+        year: "numeric"
+
+    };
+
+
+    dateElement.textContent =
+        now.toLocaleDateString(
+            "en-GB",
+            options
+        );
+
+}
+
+
+setCurrentDate();
+
+
+/* =====================================================
+   WINDOW RESIZE
+===================================================== */
+
+window.addEventListener(
+    "resize",
+    function () {
+
+
+        if (window.innerWidth > 750) {
+
+            sidebar.classList.remove(
+                "mobile-open"
+            );
+
+            overlay.classList.remove(
+                "mobile-open"
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>
